@@ -22,12 +22,11 @@
 
         if (temaAwal === 'dark') {
           document.documentElement.setAttribute(
-            'data-theme',
-            'dark'
+            'data-theme', 'dark'
           );
         }
       } catch (error) {
-        // Gunakan tema bawaan jika localStorage tidak tersedia.
+        // Gunakan tema bawaan jika penyimpanan dibatasi.
       }
 
       var navigasi =
@@ -69,7 +68,7 @@
 
 <body>
 
-  <!-- 01. HEADER -->
+  <!-- 01. HEADER DAN NAVIGASI -->
   <header class="site-header">
     <div class="container header-inner">
 
@@ -102,11 +101,7 @@
         <a class="nav-link" href="#tentang">Tentang</a>
         <a class="nav-link" href="#jelajahi">Jelajahi</a>
         <a class="nav-link" href="#galeri">Galeri</a>
-
-        <a class="nav-link" href="#panduan">
-          Panduan &amp; Lokasi
-        </a>
-
+        <a class="nav-link" href="#panduan">Panduan &amp; Lokasi</a>
         <a class="nav-link" href="#ulasan">Ulasan</a>
 
         <!-- Tombol khusus mobile -->
@@ -123,8 +118,7 @@
                   data-theme-toggle
                   aria-label="Mode gelap"
                   title="Mode gelap">
-            <span class="theme-symbol"
-                  aria-hidden="true">☾</span>
+            <span class="theme-symbol" aria-hidden="true">☾</span>
             <span class="setting-name">Tampilan</span>
           </button>
 
@@ -139,10 +133,25 @@
         </div>
       </nav>
 
+      <!-- Tombol kunjungan dengan ikon kalender -->
       <a class="button button-primary header-cta"
          href="#panduan">
+
         Rencanakan Kunjungan
-        <span aria-hidden="true">↗</span>
+
+        <span class="action-icon calendar-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.7"
+               stroke-linecap="round"
+               stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+            <path d="M7 3v4M17 3v4M3 10h18"></path>
+            <path d="m9 15 2 2 4-4"></path>
+          </svg>
+        </span>
+
       </a>
 
       <div class="header-tools">
@@ -152,8 +161,7 @@
                 data-theme-toggle
                 aria-label="Mode gelap"
                 title="Mode gelap">
-          <span class="theme-symbol"
-                aria-hidden="true">☾</span>
+          <span class="theme-symbol" aria-hidden="true">☾</span>
         </button>
 
         <button type="button"
@@ -171,7 +179,6 @@
         </button>
 
       </div>
-
     </div>
   </header>
 
@@ -207,13 +214,35 @@
             <a class="button button-primary"
                href="#jelajahi">
               Jelajahi Kawah Putih
-              <span aria-hidden="true">↗</span>
+
+              <span class="action-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+                  <path d="m9 5 7 7-7 7"></path>
+                </svg>
+              </span>
             </a>
 
             <a class="button button-secondary"
                href="#galeri">
               Lihat Galeri
-              <span aria-hidden="true">→</span>
+
+              <span class="action-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <path d="m3 17 5-5 4 4 4-6 5 6"></path>
+                </svg>
+              </span>
             </a>
 
           </div>
@@ -338,12 +367,8 @@
       <div class="container">
 
         <div class="section-heading">
-
           <div>
-            <p class="eyebrow">
-              PILIH PENGALAMANMU
-            </p>
-
+            <p class="eyebrow">PILIH PENGALAMANMU</p>
             <h2 id="attractions-title">
               Apa yang Ingin Kamu Lakukan?
             </h2>
@@ -353,7 +378,6 @@
             Kenali aktivitas, suasana, dan hal penting pada setiap
             area sebelum memilih tujuan kunjungan.
           </p>
-
         </div>
 
         <div class="experience-list">
@@ -361,13 +385,11 @@
           <!-- Danau Kawah -->
           <article class="experience-item">
 
-            <span class="experience-number"
-                  aria-hidden="true">01</span>
+            <span class="experience-number" aria-hidden="true">01</span>
 
             <div class="experience-main">
 
               <p class="card-label">PANORAMA DANAU</p>
-
               <h3>Danau Kawah</h3>
 
               <p class="experience-description">
@@ -379,7 +401,7 @@
                       type="button"
                       data-detail="danau">
                 Lihat Info &amp; Foto
-                <span aria-hidden="true">→</span>
+                <span class="detail-icon" aria-hidden="true">+</span>
               </button>
 
             </div>
@@ -387,20 +409,14 @@
             <div class="experience-facts">
 
               <div>
-                <p class="experience-fact-label">
-                  Cocok untuk
-                </p>
-
+                <p class="experience-fact-label">Cocok untuk</p>
                 <p class="experience-fact-text">
                   Menikmati lanskap dan fotografi alam.
                 </p>
               </div>
 
               <div>
-                <p class="experience-fact-label">
-                  Perlu diperhatikan
-                </p>
-
+                <p class="experience-fact-label">Perlu diperhatikan</p>
                 <p class="experience-fact-text">
                   Kawasan mengandung gas belerang. Tetap di jalur aman
                   dan ikuti arahan petugas.
@@ -409,7 +425,6 @@
 
               <details class="experience-tips">
                 <summary>Tips sebelum ke danau</summary>
-
                 <p>
                   Siapkan jaket, hindari menyentuh air kawah,
                   dan segera menjauh jika merasa tidak nyaman dengan udara sekitar.
@@ -423,13 +438,11 @@
           <!-- Skywalk Cantigi -->
           <article class="experience-item">
 
-            <span class="experience-number"
-                  aria-hidden="true">02</span>
+            <span class="experience-number" aria-hidden="true">02</span>
 
             <div class="experience-main">
 
               <p class="card-label">JALUR PANDANG</p>
-
               <h3>Skywalk Cantigi</h3>
 
               <p class="experience-description">
@@ -441,7 +454,7 @@
                       type="button"
                       data-detail="skywalk">
                 Lihat Info &amp; Foto
-                <span aria-hidden="true">→</span>
+                <span class="detail-icon" aria-hidden="true">+</span>
               </button>
 
             </div>
@@ -449,20 +462,14 @@
             <div class="experience-facts">
 
               <div>
-                <p class="experience-fact-label">
-                  Cocok untuk
-                </p>
-
+                <p class="experience-fact-label">Cocok untuk</p>
                 <p class="experience-fact-text">
                   Pengunjung yang menyukai berjalan kaki dan sudut pandang berbeda.
                 </p>
               </div>
 
               <div>
-                <p class="experience-fact-label">
-                  Perlu diperhatikan
-                </p>
-
+                <p class="experience-fact-label">Perlu diperhatikan</p>
                 <p class="experience-fact-text">
                   Kondisi jalur dan akses bisa berubah mengikuti cuaca
                   serta kebijakan pengelola.
@@ -471,7 +478,6 @@
 
               <details class="experience-tips">
                 <summary>Tips sebelum ke Skywalk</summary>
-
                 <p>
                   Gunakan alas kaki dengan daya cengkeram baik.
                   Tanyakan lebih dahulu apakah jalur dibuka dan aman dilalui.
@@ -485,13 +491,11 @@
           <!-- Panorama Sunan Ibu -->
           <article class="experience-item">
 
-            <span class="experience-number"
-                  aria-hidden="true">03</span>
+            <span class="experience-number" aria-hidden="true">03</span>
 
             <div class="experience-main">
 
               <p class="card-label">TITIK PANDANG</p>
-
               <h3>Panorama Sunan Ibu</h3>
 
               <p class="experience-description">
@@ -503,7 +507,7 @@
                       type="button"
                       data-detail="sunan">
                 Lihat Info &amp; Foto
-                <span aria-hidden="true">→</span>
+                <span class="detail-icon" aria-hidden="true">+</span>
               </button>
 
             </div>
@@ -511,20 +515,14 @@
             <div class="experience-facts">
 
               <div>
-                <p class="experience-fact-label">
-                  Cocok untuk
-                </p>
-
+                <p class="experience-fact-label">Cocok untuk</p>
                 <p class="experience-fact-text">
                   Panorama pegunungan dan fotografi pemandangan luas.
                 </p>
               </div>
 
               <div>
-                <p class="experience-fact-label">
-                  Perlu diperhatikan
-                </p>
-
+                <p class="experience-fact-label">Perlu diperhatikan</p>
                 <p class="experience-fact-text">
                   Jika ingin melihat matahari terbit, konfirmasi akses pagi,
                   cuaca, dan aturan kunjungan lebih dahulu.
@@ -533,7 +531,6 @@
 
               <details class="experience-tips">
                 <summary>Tips sebelum ke Sunan Ibu</summary>
-
                 <p>
                   Bawa pakaian hangat dan periksa kondisi jalur.
                   Panorama dapat tertutup kabut sewaktu-waktu.
@@ -575,10 +572,7 @@
 
           <div>
             <p class="eyebrow">GALERI FOTO</p>
-
-            <h2 id="gallery-title">
-              Potret Kawah Putih
-            </h2>
+            <h2 id="gallery-title">Potret Kawah Putih</h2>
           </div>
 
           <p>
@@ -625,8 +619,7 @@
         <div class="gallery-grid">
 
           <!-- Galeri 1 -->
-          <figure class="gallery-item"
-                  data-category="danau">
+          <figure class="gallery-item" data-category="danau">
 
             <button class="gallery-open"
                     type="button"
@@ -636,7 +629,6 @@
                     aria-label="Perbesar foto tepi danau Kawah Putih">
 
               <span class="media-frame is-loading">
-
                 <img src="images/galeri-1.jpg"
                      alt="Lanskap tepian danau Kawah Putih"
                      loading="lazy">
@@ -644,7 +636,6 @@
                 <span class="media-fallback">
                   Foto galeri belum tersedia.
                 </span>
-
               </span>
 
             </button>
@@ -657,8 +648,7 @@
           </figure>
 
           <!-- Galeri 2 -->
-          <figure class="gallery-item"
-                  data-category="danau">
+          <figure class="gallery-item" data-category="danau">
 
             <button class="gallery-open"
                     type="button"
@@ -668,7 +658,6 @@
                     aria-label="Perbesar foto warna air Kawah Putih">
 
               <span class="media-frame is-loading">
-
                 <img src="images/galeri-2.jpg"
                      alt="Danau Kawah Putih dengan air pucat"
                      loading="lazy">
@@ -676,7 +665,6 @@
                 <span class="media-fallback">
                   Foto galeri belum tersedia.
                 </span>
-
               </span>
 
             </button>
@@ -689,8 +677,7 @@
           </figure>
 
           <!-- Galeri 3 -->
-          <figure class="gallery-item"
-                  data-category="jalur">
+          <figure class="gallery-item" data-category="jalur">
 
             <button class="gallery-open"
                     type="button"
@@ -700,7 +687,6 @@
                     aria-label="Perbesar foto jalur menuju kawah">
 
               <span class="media-frame is-loading">
-
                 <img src="images/galeri-3.jpg"
                      alt="Jalur akses menuju Kawah Putih"
                      loading="lazy">
@@ -708,7 +694,6 @@
                 <span class="media-fallback">
                   Foto galeri belum tersedia.
                 </span>
-
               </span>
 
             </button>
@@ -721,8 +706,7 @@
           </figure>
 
           <!-- Galeri 4 -->
-          <figure class="gallery-item"
-                  data-category="panorama">
+          <figure class="gallery-item" data-category="panorama">
 
             <button class="gallery-open"
                     type="button"
@@ -732,7 +716,6 @@
                     aria-label="Perbesar foto panorama dari Sunan Ibu">
 
               <span class="media-frame is-loading">
-
                 <img src="images/galeri-4.jpg"
                      alt="Panorama alam dari kawasan Sunan Ibu"
                      loading="lazy">
@@ -740,7 +723,6 @@
                 <span class="media-fallback">
                   Foto galeri belum tersedia.
                 </span>
-
               </span>
 
             </button>
@@ -753,8 +735,7 @@
           </figure>
 
           <!-- Galeri 5 -->
-          <figure class="gallery-item"
-                  data-category="panorama">
+          <figure class="gallery-item" data-category="panorama">
 
             <button class="gallery-open"
                     type="button"
@@ -764,7 +745,6 @@
                     aria-label="Perbesar foto lanskap Kawah Putih">
 
               <span class="media-frame is-loading">
-
                 <img src="images/hero-kawah-putih.jpg"
                      alt="Panorama luas danau Kawah Putih"
                      loading="lazy">
@@ -772,7 +752,6 @@
                 <span class="media-fallback">
                   Foto galeri belum tersedia.
                 </span>
-
               </span>
 
             </button>
@@ -785,8 +764,7 @@
           </figure>
 
           <!-- Galeri 6 -->
-          <figure class="gallery-item"
-                  data-category="panorama">
+          <figure class="gallery-item" data-category="panorama">
 
             <button class="gallery-open"
                     type="button"
@@ -796,7 +774,6 @@
                     aria-label="Perbesar foto kabut di Sunan Ibu">
 
               <span class="media-frame is-loading">
-
                 <img src="images/sunan-ibu.jpg"
                      alt="Pemandangan berkabut di Panorama Sunan Ibu"
                      loading="lazy">
@@ -804,7 +781,6 @@
                 <span class="media-fallback">
                   Foto galeri belum tersedia.
                 </span>
-
               </span>
 
             </button>
@@ -829,43 +805,52 @@
           Lihat Ulasan →
         </a>
 
-        <!-- =====================================
-             VIDEO KAWAH PUTIH
-             Materi Pemrograman Web Pertemuan 2
-        ====================================== -->
+        <!-- VIDEO KAWAH PUTIH -->
+        <div class="video-feature-section">
 
-        <div style="margin-top: 36px;">
+          <div class="video-feature-header">
+            <p class="eyebrow video-feature-eyebrow">VIDEO</p>
 
-          <p class="eyebrow">VIDEO</p>
+            <h3 class="video-feature-title">
+              Lanskap Kawah Putih
+            </h3>
+          </div>
 
-          <h3 style="color: var(--forest); margin-bottom: 16px;">
-            Lanskap Kawah Putih
-          </h3>
+          <div class="video-player-box">
 
-          <video controls
-                 width="1200"
-                 height="675"
-                 poster="images/kawah.jpeg"
-                 preload="none"
-                 playsinline
-                 style="display: block;
-                        width: 100%;
-                        height: auto;
-                        aspect-ratio: 16 / 9;
-                        object-fit: contain;
-                        background: #101a17;
-                        border-radius: 7px;">
+            <video class="kawah-video"
+                   controls
+                   width="760"
+                   height="428"
+                   poster="images/kawah.jpeg"
+                   preload="none"
+                   playsinline>
 
-            <source src="images/kawah-putih.mp4"
-                    type="video/mp4">
+              <source src="images/kawah-putih.mp4"
+                      type="video/mp4">
 
-            Browser tidak mendukung video.
-            Your browser does not support video.
+              Browser tidak mendukung video.
+              Your browser does not support video.
 
-          </video>
+            </video>
+
+          </div>
+
+          <p class="video-feature-caption">
+
+            <span class="video-caption-id" lang="id">
+              Keindahan lanskap Kawah Putih, danau kawah dengan air
+              berwarna putih kehijauan yang dikelilingi perbukitan alami Ciwidey.
+            </span>
+
+            <span class="video-caption-en" lang="en">
+              The beauty of Kawah Putih, a crater lake with pale green water
+              surrounded by the natural hills of Ciwidey.
+            </span>
+
+          </p>
 
         </div>
-
         <!-- AKHIR VIDEO KAWAH PUTIH -->
 
       </div>
@@ -881,13 +866,8 @@
         <div class="section-heading">
 
           <div>
-            <p class="eyebrow">
-              RENCANAKAN KUNJUNGAN
-            </p>
-
-            <h2 id="guide-title">
-              Sebelum Berkunjung
-            </h2>
+            <p class="eyebrow">RENCANAKAN KUNJUNGAN</p>
+            <h2 id="guide-title">Sebelum Berkunjung</h2>
           </div>
 
           <p>
@@ -934,27 +914,11 @@
               <h3>Tips berkunjung</h3>
 
               <ul class="tips-list">
-
-                <li>
-                  Gunakan pakaian hangat dan alas kaki yang nyaman.
-                </li>
-
-                <li>
-                  Perhatikan cuaca, kabut, dan kondisi jalur.
-                </li>
-
-                <li>
-                  Ikuti petunjuk keselamatan serta batasan dari pengelola.
-                </li>
-
-                <li>
-                  Hindari terlalu lama berada di area dengan paparan gas belerang.
-                </li>
-
-                <li>
-                  Jaga kebersihan dan jangan membuang sampah sembarangan.
-                </li>
-
+                <li>Gunakan pakaian hangat dan alas kaki yang nyaman.</li>
+                <li>Perhatikan cuaca, kabut, dan kondisi jalur.</li>
+                <li>Ikuti petunjuk keselamatan serta batasan dari pengelola.</li>
+                <li>Hindari terlalu lama berada di area dengan paparan gas belerang.</li>
+                <li>Jaga kebersihan dan jangan membuang sampah sembarangan.</li>
               </ul>
 
             </div>
@@ -965,19 +929,12 @@
           <aside class="faq-panel"
                  aria-labelledby="faq-title">
 
-            <p class="eyebrow">
-              PERTANYAAN UMUM
-            </p>
+            <p class="eyebrow">PERTANYAAN UMUM</p>
 
-            <h3 id="faq-title">
-              Yang perlu diketahui
-            </h3>
+            <h3 id="faq-title">Yang perlu diketahui</h3>
 
             <details>
-              <summary>
-                Apakah harus membawa jaket?
-              </summary>
-
+              <summary>Apakah harus membawa jaket?</summary>
               <p>
                 Disarankan membawa jaket atau
                 pakaian hangat karena area Kawah Putih
@@ -986,10 +943,7 @@
             </details>
 
             <details>
-              <summary>
-                Apakah harga tiket selalu sama?
-              </summary>
-
+              <summary>Apakah harga tiket selalu sama?</summary>
               <p>
                 Belum tentu. Periksa tarif terkini
                 melalui informasi resmi pengelola
@@ -998,10 +952,7 @@
             </details>
 
             <details>
-              <summary>
-                Bagaimana jika cuaca berkabut?
-              </summary>
-
+              <summary>Bagaimana jika cuaca berkabut?</summary>
               <p>
                 Perhatikan jarak pandang,
                 tetap di jalur yang diizinkan,
@@ -1010,10 +961,7 @@
             </details>
 
             <details>
-              <summary>
-                Apakah perlu memperhatikan gas belerang?
-              </summary>
-
+              <summary>Apakah perlu memperhatikan gas belerang?</summary>
               <p>
                 Ya. Ikuti informasi keselamatan
                 setempat dan segera menjauh
@@ -1032,13 +980,9 @@
 
           <div>
 
-            <p class="eyebrow">
-              LOKASI DESTINASI
-            </p>
+            <p class="eyebrow">LOKASI DESTINASI</p>
 
-            <h3 id="location-title">
-              Temukan Lokasinya
-            </h3>
+            <h3 id="location-title">Temukan Lokasinya</h3>
 
             <p>
               <strong>Kawah Putih</strong><br>
@@ -1059,8 +1003,21 @@
              href="https://www.google.com/maps/search/?api=1&amp;query=Kawah%20Putih%20Ciwidey%20Bandung"
              target="_blank"
              rel="noopener noreferrer">
+
             Buka Google Maps
-            <span aria-hidden="true">↗</span>
+
+            <span class="action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="1.7"
+                   stroke-linecap="round"
+                   stroke-linejoin="round">
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="2.5"></circle>
+              </svg>
+            </span>
+
           </a>
 
         </div>
@@ -1078,13 +1035,8 @@
         <div class="section-heading">
 
           <div>
-            <p class="eyebrow">
-              ULASAN PENGUNJUNG
-            </p>
-
-            <h2 id="review-title">
-              Cerita Kunjungan
-            </h2>
+            <p class="eyebrow">ULASAN PENGUNJUNG</p>
+            <h2 id="review-title">Cerita Kunjungan</h2>
           </div>
 
           <p>
@@ -1103,7 +1055,6 @@
                       class="rating-average">—</strong>
 
               <div>
-
                 <div id="rating-average-stars"
                      class="rating-stars"
                      aria-hidden="true">☆☆☆☆☆</div>
@@ -1111,7 +1062,6 @@
                 <p id="review-count">
                   Belum ada penilaian
                 </p>
-
               </div>
 
             </div>
@@ -1151,8 +1101,7 @@
 
               <legend>Penilaian kamu</legend>
 
-              <div class="star-options"
-                   id="star-options">
+              <div class="star-options" id="star-options">
 
                 <label>
                   <input type="radio"
@@ -1196,7 +1145,6 @@
                 </label>
 
               </div>
-
             </fieldset>
 
             <label class="review-field">
@@ -1239,9 +1187,7 @@
 
       <div>
 
-        <p class="footer-brand">
-          KAWAH PUTIH
-        </p>
+        <p class="footer-brand">KAWAH PUTIH</p>
 
         <p>
           Website informasi wisata Kawah Putih
@@ -1317,13 +1263,9 @@
         ×
       </button>
 
-      <p class="eyebrow">
-        PERSIAPKAN PERJALANAN
-      </p>
+      <p class="eyebrow">PERSIAPKAN PERJALANAN</p>
 
-      <h2 id="planner-title">
-        Rencanakan Kunjungan
-      </h2>
+      <h2 id="planner-title">Rencanakan Kunjungan</h2>
 
       <p class="planner-description">
         Pilih tanggal, waktu, dan tempat yang ingin dijelajahi.
@@ -1361,9 +1303,7 @@
 
         <fieldset class="planner-options">
 
-          <legend>
-            Tempat yang ingin dikunjungi
-          </legend>
+          <legend>Tempat yang ingin dikunjungi</legend>
 
           <label class="planner-choice">
 
@@ -1431,6 +1371,7 @@
       </div>
 
     </div>
+
   </dialog>
 
   <!-- 10. MODAL DETAIL -->
@@ -1460,17 +1401,13 @@
 
       <div class="dialog-text">
 
-        <p class="card-label"
-           id="detail-category"></p>
-
+        <p class="card-label" id="detail-category"></p>
         <h2 id="detail-title"></h2>
-
         <p id="detail-description"></p>
 
       </div>
 
     </div>
-
   </dialog>
 
   <!-- 11. LIGHTBOX GALERI -->
@@ -1499,9 +1436,7 @@
       </div>
 
       <div class="dialog-text">
-
         <h2 id="gallery-dialog-title"></h2>
-
       </div>
 
     </div>
